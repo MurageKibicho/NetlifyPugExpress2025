@@ -1,0 +1,139 @@
+doctype html
+html(lang='en')
+  head
+    meta(charset='utf-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1, shrink-to-fit=no')
+    meta(name='description', content='')
+    meta(name='author', content='')
+    title CUDA Online
+
+    // Favicon
+    link(rel='icon', href='/favicon.ico')
+
+    // Raleway Google Font
+    link(href='https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&display=swap', rel='stylesheet')
+
+    // Bootstrap CSS
+    link(href='https://getbootstrap.com/docs/4.0/dist/css/bootstrap.min.css', rel='stylesheet')
+
+    // Custom CSS
+    style.
+      body {
+        font-family: 'Raleway', sans-serif;
+        transition: background-color 0.3s, color 0.3s;
+      }
+      .dark-mode {
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+      .navbar-dark-mode {
+        background-color: #1f1f1f !important;
+      }
+      .dark-toggle-btn {
+        border: none;
+        background: none;
+        color: #fff;
+        font-size: 1.2rem;
+        cursor: pointer;
+      }
+      .glowing-blue {
+        background-color: #007bff;
+        color: white;
+        padding: 10px;
+        text-align: center;
+        text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+        border-radius: 8px;
+        font-weight: 700;
+      }
+
+      // Responsive styles for sign up / login buttons
+      @media (max-width: 767.98px) {
+        .btn {
+          flex: 1 1 auto;
+          margin-right: 10px;
+        }
+        .btn:last-child {
+          margin-right: 0;
+        }
+      }
+
+      // Custom close button inside navbar on small screens
+      .close-btn {
+        font-size: 1.5rem;
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        line-height: 1;
+        padding: 0;
+        text-align: center;
+        cursor: pointer;
+        border: none;
+        background: #fff;
+        color: #000;
+      }
+
+      @media (min-width: 768px) {
+        .close-btn {
+          display: none !important;
+        }
+      }
+
+  body
+    header
+      a(href='/jobs', target='_blank', rel='noopener noreferrer', style='text-decoration: none;')
+        div.glowing-blue.mt-5(style='cursor: pointer;')
+          h2 
+            | Click for 
+            span(style='font-weight: bold; text-decoration: underline;') CUDA Jobs!
+      nav.navbar.navbar-expand-md.navbar-dark.fixed-top.bg-dark
+        a.navbar-brand(href='/') LeetArxiv CUDA Online
+
+        // Dark Mode Toggle (Always Visible)
+        button#darkToggleBtn.dark-toggle-btn.ml-auto.mr-2(type='button', aria-label='Toggle dark mode') 🌓
+
+        button.navbar-toggler(type='button', data-toggle='collapse', data-target='#navbarCollapse', aria-controls='navbarCollapse', aria-expanded='false', aria-label='Toggle navigation')
+          span.navbar-toggler-icon
+
+        #navbarCollapse.collapse.navbar-collapse
+          // Custom close button on small screens
+          button.close-btn(type='button', aria-label='Close navigation') Close Menu
+
+          ul.navbar-nav.mr-auto
+            li.nav-item.active
+              a.nav-link(href='/')
+                | Home
+                span.sr-only (current)
+            li.nav-item
+              a.nav-link(href='/challenges') Challenges
+            li.nav-item
+              a.nav-link(href='/leaderboard') Leaderboard
+            li.nav-item
+              a.nav-link(href='/jobs') Jobs
+
+          // Buttons container: centered on mobile, left aligned on md, right aligned on lg+
+          div.d-flex.justify-content-center.justify-content-md-start.justify-content-lg-end.align-items-center.w-100.w-md-auto.my-2.my-md-0
+            a.nav-link(href='/blogs') Researcher Blogs
+            a.nav-link(href='/events') Events
+            a.btn.btn-outline-light.mr-2(href='/signup') Sign Up
+            a.btn.btn-light(href='/login') Login
+
+    block content
+
+    // Bootstrap JS and jQuery
+    script(src='https://code.jquery.com/jquery-3.2.1.slim.min.js')
+    script(src='https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js')
+    script(src='https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js')
+
+    // Dark Mode Toggle Script
+    script.
+      const toggleBtn = document.getElementById('darkToggleBtn');
+      toggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        const navbar = document.querySelector('.navbar');
+        navbar.classList.toggle('navbar-dark-mode');
+      });
+
+      // Navbar close button functionality
+      document.querySelector('.close-btn').addEventListener('click', () => {
+        $('#navbarCollapse').collapse('hide');
+      });

@@ -1,0 +1,909 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>DevRel Jobs</title><style>* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0a0a0a;
+  color: #ffffff;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Polka dot background */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+  z-index: -1;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+/* Sidebar */
+.sidebar {
+  flex: 0 0 400px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 2rem;
+  height: fit-content;
+  position: sticky;
+  top: 2rem;
+}
+
+.sidebar h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #ffffff, #a0a0a0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.sidebar p {
+  color: #a0a0a0;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.job-count {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+  color: #e0e0e0;
+}
+
+.submit-job {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 1rem;
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 2rem;
+}
+
+.submit-job:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.filters h3 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  color: #ffffff;
+}
+
+.search-box {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  color: #ffffff;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.search-box::placeholder {
+  color: #666;
+}
+
+.sort-section {
+  margin-bottom: 2rem;
+}
+
+.sort-section h4 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: #e0e0e0;
+}
+
+.sort-select {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 0.75rem;
+  color: #ffffff;
+  font-size: 0.9rem;
+}
+
+.about-section h4 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: #e0e0e0;
+}
+
+/* Job listings */
+.job-listings {
+  flex: 1;
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
+  padding-right: 1rem;
+}
+
+.job-listings::-webkit-scrollbar {
+  width: 6px;
+}
+
+.job-listings::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+}
+
+.job-listings::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+.job-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.job-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.job-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.company-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.company-logo {
+  width: 48px;
+  height: 48px;
+  background: #ffffff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #000;
+  font-size: 1.2rem;
+}
+
+.company-details h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: #ffffff;
+}
+
+.job-title {
+  color: #a0a0a0;
+  font-size: 0.95rem;
+}
+
+.job-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #a0a0a0;
+  font-size: 0.85rem;
+}
+
+.salary {
+  background: rgba(34, 197, 94, 0.2);
+  color: #22c55e;
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.time-posted {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  color: #666;
+  font-size: 0.8rem;
+}
+
+.external-link {
+  position: absolute;
+  top: 1.5rem;
+  right: 3rem;
+  color: #666;
+  font-size: 1rem;
+}
+
+/* Responsive design for mobile devices */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .sidebar {
+    flex: none;
+    position: static;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .sidebar h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .sidebar p {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .job-count {
+    margin-bottom: 1rem;
+  }
+
+  .submit-job {
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+  }
+
+  .filters h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .search-box {
+    margin-bottom: 1rem;
+  }
+
+  .sort-section {
+    margin-bottom: 1rem;
+  }
+
+  .job-listings {
+    max-height: none;
+    padding-right: 0;
+    flex: none;
+  }
+
+  .job-card {
+    padding: 1rem;
+  }
+
+  .company-info {
+    gap: 0.75rem;
+  }
+
+  .company-logo {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  .company-details h3 {
+    font-size: 1rem;
+  }
+
+  .job-title {
+    font-size: 0.9rem;
+  }
+
+  .job-meta {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .meta-item {
+    font-size: 0.8rem;
+  }
+
+  .time-posted {
+    position: static;
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .external-link {
+    top: 1rem;
+    right: 1rem;
+  }
+}
+
+/* Extra small mobile devices support */
+@media (max-width: 480px) {
+  .container {
+    padding: 0.5rem;
+  }
+
+  .sidebar {
+    padding: 1rem;
+  }
+
+  .sidebar h1 {
+    font-size: 1.75rem;
+  }
+
+  .job-card {
+    padding: 0.75rem;
+  }
+
+  .company-info {
+    gap: 0.75rem;
+  }
+
+  .company-logo {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Pagination styles */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  padding: 1rem;
+}
+
+.pagination button {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination button.active {
+  background: rgba(59, 130, 246, 0.3);
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+.pagination-info {
+  color: #a0a0a0;
+  font-size: 0.85rem;
+  margin: 0 1rem;
+}
+
+/* Floating email form styles */
+.floating-email {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.email-toggle {
+  background: rgba(59, 130, 246, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 50px;
+  color: #ffffff;
+  padding: 1rem 1.5rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.email-toggle:hover {
+  background: rgba(59, 130, 246, 1);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+}
+
+.email-form {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  width: 300px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  display: none;
+}
+
+.email-form.show {
+  display: block;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.email-form h3 {
+  color: #ffffff;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.email-form input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 0.75rem;
+  color: #ffffff;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.email-form input::placeholder {
+  color: #888;
+}
+
+.email-form button {
+  width: 100%;
+  background: rgba(59, 130, 246, 0.8);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 8px;
+  color: #ffffff;
+  padding: 0.75rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.email-form button:hover {
+  background: rgba(59, 130, 246, 1);
+}
+
+/* Loading state */
+.loading {
+  text-align: center;
+  padding: 2rem;
+  color: #a0a0a0;
+}
+
+.no-results {
+  text-align: center;
+  padding: 2rem;
+  color: #a0a0a0;
+}
+
+/* Mobile responsive updates for new elements */
+@media (max-width: 768px) {
+  .floating-email {
+    bottom: 1rem;
+    right: 1rem;
+  }
+
+  .email-form {
+    width: 280px;
+  }
+
+  .email-toggle {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.85rem;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .pagination button {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+  }
+}
+</style></head><body><div class="container"><!-- Sidebar--><div class="sidebar"><h1>DevRel Jobs</h1><p>The best developer relations, advocacy, and community roles at top-tier companies. Updated daily.</p><div class="job-count" id="jobCount">Loading jobs...</div><button class="submit-job">⊕ Submit a Job • $175</button><div class="filters"><h3>Filters</h3><input class="search-box" id="searchInput" type="text" placeholder="🔍 Search by company or title..."><div class="sort-section"><h4>Sort</h4><select class="sort-select" id="sortSelect"><option value="default">Default order</option><option value="date">Newest first</option><option value="salary">Salary high to low</option><option value="company">Company A-Z</option><option value="location">Location A-Z</option></select></div><div class="about-section"><h4>About this board ⌄</h4></div></div></div><!-- Job Listings--><div class="job-listings"><div id="jobContainer"><div class="loading">Loading jobs...</div></div><div class="pagination" id="pagination" style="display: none;"><button id="prevBtn">← Previous</button><div class="pagination-info" id="paginationInfo"></div><button id="nextBtn">Next →</button></div></div></div><!-- Floating email form--><div class="floating-email"><div class="email-form" id="emailForm"><h3>Get Job Alerts</h3><input id="emailInput" type="email" placeholder="Enter your email" required><button onclick="submitEmail()">Subscribe to Updates</button></div><button class="email-toggle" onclick="toggleEmailForm()">📧 Get Job Alerts</button></div><script>const jobsData = [
+  {
+    id: 1,
+    company: "Hackmamba",
+    logo: "H",
+    logoColor: "#6366f1",
+    title: "Developer Marketing Content Writer",
+    type: "Contract",
+    location: "Remote",
+    salary: null,
+    daysAgo: 5,
+    datePosted: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000)
+  },
+  {
+    id: 2,
+    company: "Braintrust",
+    logo: "B",
+    logoColor: "#000",
+    title: "Education Engineer",
+    type: "Full-Time",
+    location: "Remote",
+    salary: null,
+    daysAgo: 5,
+    datePosted: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000)
+  },
+  {
+    id: 3,
+    company: "Vercel",
+    logo: "▲",
+    logoColor: "#000",
+    title: "v0 Marketer: Content & Vibes",
+    type: "Full-Time",
+    location: "San Francisco, CA",
+    salary: "$90,000 - $136,000 base",
+    salaryMin: 90000,
+    salaryMax: 136000,
+    daysAgo: 5,
+    datePosted: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000)
+  },
+  {
+    id: 4,
+    company: "Warp",
+    logo: "W",
+    logoColor: "#000",
+    title: "Head of Developer Relations",
+    type: "Full-Time",
+    location: "Remote",
+    salary: "$240K-$300K",
+    salaryMin: 240000,
+    salaryMax: 300000,
+    daysAgo: 8,
+    datePosted: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000)
+  },
+  {
+    id: 5,
+    company: "Stripe",
+    logo: "S",
+    logoColor: "#3b82f6",
+    title: "Developer Advocate",
+    type: "Full-Time",
+    location: "San Francisco, CA",
+    salary: "$150,000 - $200,000",
+    salaryMin: 150000,
+    salaryMax: 200000,
+    daysAgo: 10,
+    datePosted: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000)
+  },
+  {
+    id: 6,
+    company: "Notion",
+    logo: "N",
+    logoColor: "#10b981",
+    title: "Community Manager",
+    type: "Full-Time",
+    location: "Remote",
+    salary: "$120,000 - $160,000",
+    salaryMin: 120000,
+    salaryMax: 160000,
+    daysAgo: 12,
+    datePosted: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000)
+  },
+  {
+    id: 7,
+    company: "Firebase",
+    logo: "F",
+    logoColor: "#f59e0b",
+    title: "Technical Writer",
+    type: "Contract",
+    location: "Remote",
+    salary: null,
+    daysAgo: 15,
+    datePosted: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000)
+  },
+  {
+    id: 8,
+    company: "GitHub",
+    logo: "G",
+    logoColor: "#333",
+    title: "Developer Relations Engineer",
+    type: "Full-Time",
+    location: "San Francisco, CA",
+    salary: "$180,000 - $220,000",
+    salaryMin: 180000,
+    salaryMax: 220000,
+    daysAgo: 3,
+    datePosted: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000)
+  },
+  {
+    id: 9,
+    company: "Supabase",
+    logo: "S",
+    logoColor: "#3ecf8e",
+    title: "Community Engineer",
+    type: "Full-Time",
+    location: "Remote",
+    salary: "$130,000 - $170,000",
+    salaryMin: 130000,
+    salaryMax: 170000,
+    daysAgo: 7,
+    datePosted: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
+  },
+  {
+    id: 10,
+    company: "Netlify",
+    logo: "N",
+    logoColor: "#00c7b7",
+    title: "Developer Experience Engineer",
+    type: "Full-Time",
+    location: "Remote",
+    salary: "$140,000 - $180,000",
+    salaryMin: 140000,
+    salaryMax: 180000,
+    daysAgo: 6,
+    datePosted: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000)
+  },
+  {
+    id: 11,
+    company: "Planetscale",
+    logo: "P",
+    logoColor: "#000",
+    title: "Technical Content Creator",
+    type: "Contract",
+    location: "Remote",
+    salary: null,
+    daysAgo: 9,
+    datePosted: new Date(Date.now() - 9 * 24 * 60 * 60 * 1000)
+  },
+  {
+    id: 12,
+    company: "Railway",
+    logo: "R",
+    logoColor: "#0f0f23",
+    title: "Developer Advocate",
+    type: "Full-Time",
+    location: "Remote",
+    salary: "$110,000 - $150,000",
+    salaryMin: 110000,
+    salaryMax: 150000,
+    daysAgo: 4,
+    datePosted: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000)
+  }
+];
+
+let filteredJobs = [...jobsData];
+let currentPage = 1;
+const jobsPerPage = 6;
+
+// Initialize the app
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('[v0] Initializing jobs page');
+  renderJobs();
+  updateJobCount();
+  setupEventListeners();
+});
+
+function setupEventListeners() {
+  const searchInput = document.getElementById('searchInput');
+  const sortSelect = document.getElementById('sortSelect');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  searchInput.addEventListener('input', handleSearch);
+  sortSelect.addEventListener('change', handleSort);
+  prevBtn.addEventListener('click', () => changePage(-1));
+  nextBtn.addEventListener('click', () => changePage(1));
+}
+
+function handleSearch(e) {
+  const query = e.target.value.toLowerCase().trim();
+  console.log('[v0] Searching for:', query);
+  
+  if (query === '') {
+    filteredJobs = [...jobsData];
+  } else {
+    filteredJobs = jobsData.filter(job => 
+      job.company.toLowerCase().includes(query) ||
+      job.title.toLowerCase().includes(query)
+    );
+  }
+  
+  currentPage = 1;
+  renderJobs();
+  updateJobCount();
+}
+
+function handleSort(e) {
+  const sortBy = e.target.value;
+  console.log('[v0] Sorting by:', sortBy);
+  
+  switch (sortBy) {
+    case 'date':
+      filteredJobs.sort((a, b) => b.datePosted - a.datePosted);
+      break;
+    case 'salary':
+      filteredJobs.sort((a, b) => {
+        const aSalary = a.salaryMax || 0;
+        const bSalary = b.salaryMax || 0;
+        return bSalary - aSalary;
+      });
+      break;
+    case 'company':
+      filteredJobs.sort((a, b) => a.company.localeCompare(b.company));
+      break;
+    case 'location':
+      filteredJobs.sort((a, b) => a.location.localeCompare(b.location));
+      break;
+    default:
+      filteredJobs = [...jobsData];
+  }
+  
+  currentPage = 1;
+  renderJobs();
+}
+
+function renderJobs() {
+  const container = document.getElementById('jobContainer');
+  const startIndex = (currentPage - 1) * jobsPerPage;
+  const endIndex = startIndex + jobsPerPage;
+  const jobsToShow = filteredJobs.slice(startIndex, endIndex);
+
+  if (jobsToShow.length === 0) {
+    container.innerHTML = '<div class="no-results">No jobs found matching your criteria.</div>';
+    document.getElementById('pagination').style.display = 'none';
+    return;
+  }
+
+  container.innerHTML = jobsToShow.map(job => `
+    <div class="job-card">
+      <div class="time-posted">${job.daysAgo} days ago</div>
+      <div class="external-link">↗</div>
+      <div class="job-header">
+        <div class="company-info">
+          <div class="company-logo" style="background: ${job.logoColor}; color: ${job.logoColor === '#000' || job.logoColor === '#333' || job.logoColor === '#0f0f23' ? '#fff' : '#000'};">${job.logo}</div>
+          <div class="company-details">
+            <h3>${job.company} ↗</h3>
+            <div class="job-title">${job.title}</div>
+          </div>
+        </div>
+      </div>
+      <div class="job-meta">
+        <div class="meta-item">📋 ${job.type}</div>
+        <div class="meta-item">📍 ${job.location}</div>
+        ${job.salary ? `<div class="salary">${job.salary}</div>` : ''}
+      </div>
+    </div>
+  `).join('');
+
+  updatePagination();
+}
+
+function updatePagination() {
+  const totalPages = Math.ceil(filteredJobs.length / jobsPerPage);
+  const pagination = document.getElementById('pagination');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const paginationInfo = document.getElementById('paginationInfo');
+
+  if (totalPages <= 1) {
+    pagination.style.display = 'none';
+    return;
+  }
+
+  pagination.style.display = 'flex';
+  prevBtn.disabled = currentPage === 1;
+  nextBtn.disabled = currentPage === totalPages;
+  paginationInfo.textContent = `Page ${currentPage} of ${totalPages}`;
+}
+
+function changePage(direction) {
+  const totalPages = Math.ceil(filteredJobs.length / jobsPerPage);
+  const newPage = currentPage + direction;
+  
+  if (newPage >= 1 && newPage <= totalPages) {
+    currentPage = newPage;
+    renderJobs();
+    
+    // Smooth scroll to top of job listings
+    document.querySelector('.job-listings').scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  }
+}
+
+function updateJobCount() {
+  const jobCount = document.getElementById('jobCount');
+  jobCount.textContent = `${filteredJobs.length} jobs listed`;
+}
+
+// Email form functionality
+function toggleEmailForm() {
+  const form = document.getElementById('emailForm');
+  form.classList.toggle('show');
+}
+
+function submitEmail() {
+  const emailInput = document.getElementById('emailInput');
+  const email = emailInput.value.trim();
+  
+  if (!email) {
+    alert('Please enter your email address');
+    return;
+  }
+  
+  if (!isValidEmail(email)) {
+    alert('Please enter a valid email address');
+    return;
+  }
+  
+  console.log('[v0] Email submitted:', email);
+  alert('Thank you! You\'ll receive job alerts at ' + email);
+  emailInput.value = '';
+  toggleEmailForm();
+}
+
+function isValidEmail(email) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+}
+
+// Close email form when clicking outside
+document.addEventListener('click', function(e) {
+  const emailForm = document.getElementById('emailForm');
+  const emailToggle = document.querySelector('.email-toggle');
+  
+  if (!emailForm.contains(e.target) && !emailToggle.contains(e.target)) {
+    emailForm.classList.remove('show');
+  }
+});</script></body></html>
